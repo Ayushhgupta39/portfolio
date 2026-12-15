@@ -13,13 +13,11 @@ export const formatDate = (date: string) => {
 export function constructMetadata({
   title = siteConfig.name,
   description = siteConfig.description,
-  image = siteConfig.ogImage,
   icons = "/favicon.ico",
   noIndex = false,
 }: {
   title?: string;
   description?: string;
-  image?: string;
   icons?: string;
   noIndex?: boolean;
 } = {}): Metadata {
@@ -57,7 +55,6 @@ export function constructMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: [image],
       creator: "@Ayushh_gif",
     },
     icons,
