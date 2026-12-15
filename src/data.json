@@ -4,7 +4,7 @@
     "title": "Software Engineer",
     "subTitle": "I build production systems across web, mobile, and cloud",
     "description": "I am a software engineer who builds and ships production systems end-to-end. At Stride Real Estate I architect offer-management and payment workflows on FastAPI, DynamoDB, and AWS Cognito. Before that I shipped a RAG-powered document assistant on Cloudflare Workers serving roughly 2,000 maritime users. I work comfortably across React, Next.js, React Native, Node.js, and Python, and I care most about systems that stay correct under real traffic.",
-    "address": "Kanpur, Uttar Pradesh, India",
+    "address": "Gurugram, India",
     "phoneNumber": "+91-8840146044",
     "contactEmail": "ayushgupta3902@gmail.com",
     "quote": "Here's something about me",
@@ -564,16 +564,6 @@
         "url": "https://portfolio-image-store.s3.ap-south-1.amazonaws.com/1708718328750-d4jsq.webp"
       },
       "_id": "65b3e47cb48589dfcae185bd"
-    },
-    {
-      "platform": "Instagram",
-      "url": "https://www.instagram.com/ayushh.gif/",
-      "image": {
-        "public_id": "1708718250873-3038n7.webp",
-        "url": "https://portfolio-image-store.s3.ap-south-1.amazonaws.com/1708718250873-3038n7.webp"
-      },
-      "enabled": true,
-      "_id": "65b3ea4feb20546ae6d4641d"
     }
   ],
   "services": [

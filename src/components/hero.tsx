@@ -17,7 +17,7 @@ interface HeroProps {
 const stats = [
   { label: "Currently", value: "Stride Real Estate" },
   { label: "Role", value: "Software Engineer" },
-  { label: "Based", value: "Kanpur, IN" },
+  { label: "Based", value: "Gurugram, IN" },
 ];
 
 const Hero = ({ about }: HeroProps) => {

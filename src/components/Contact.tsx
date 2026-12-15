@@ -326,7 +326,7 @@ const Contact = ({ email, social_handle, about }: ContactProps) => {
                 rel="noopener noreferrer"
                 className="text-foreground/70 transition-colors duration-300 hover:text-primary"
               >
-                @Ayushh_gif
+                Ayush Gupta
               </Link>
             </p>
           </Transition>
