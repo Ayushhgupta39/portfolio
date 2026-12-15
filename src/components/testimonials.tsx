@@ -3,96 +3,99 @@
 import { Testimonial as ITestimonial } from "../utils/interface";
 import { InfiniteScroll } from "./ui/InfiniteScroll";
 import { SlideIn, Transition } from "./ui/Transitions";
-import { SectionHeading } from "./ui/Typography";
+import { SectionHeading, SectionLabel } from "./ui/Typography";
 
 const Testimonials = ({ testimonials }: { testimonials: ITestimonial[] }) => {
+  const items = testimonials.filter((t) => t.enabled);
+
+  if (items.length === 0) return null;
+
+  /* Split across two rows so the marquees don't mirror each other */
+  const mid = Math.ceil(items.length / 2);
+  const rowOne = items.slice(0, mid);
+  const rowTwo = items.slice(mid).length ? items.slice(mid) : items;
+
   return (
-    <section className="py-20 relative" id="testimonials">
-      <span className="blob size-1/2 absolute -top-20 left-0 blur-[100px] -z-10" />
-      <SectionHeading className="md:pl-28">
-        <SlideIn className="text-white/40">What Our</SlideIn> <br />
-        <SlideIn className="">Clients Say</SlideIn>
-      </SectionHeading>
-      <Testimonial testimonials={testimonials} speed="normal" pauseOnHover />
-      <Testimonial
-        testimonials={testimonials}
-        pauseOnHover
-        speed="normal"
-        direction="left"
-      />
+    <section
+      className="relative overflow-hidden py-24 md:py-32 scroll-mt-24"
+      id="testimonials"
+    >
+      <span className="blob absolute -top-20 -left-32 w-1/2 h-2/3 blur-[140px] -z-10 opacity-30" />
+
+      <div className="px-5 md:px-12 lg:px-20">
+        <SectionLabel index="06">Testimonials</SectionLabel>
+        <SectionHeading className="px-0 md:px-0 pb-14">
+          <SlideIn className="text-foreground/30">What people</SlideIn>
+          <br />
+          <SlideIn>say</SlideIn>
+        </SectionHeading>
+      </div>
+
+      <div className="space-y-4">
+        <Row testimonials={rowOne} speed="slow" pauseOnHover />
+        <Row testimonials={rowTwo} speed="slow" pauseOnHover direction="left" />
+      </div>
     </section>
   );
 };
 
 export default Testimonials;
 
-interface TestimonialProps {
+interface RowProps {
   testimonials: ITestimonial[];
   direction?: "left" | "right";
   speed?: "fast" | "normal" | "slow";
   pauseOnHover?: boolean;
-  className?: string;
 }
 
-const Testimonial = ({
-  testimonials,
-  direction,
-  speed,
-  pauseOnHover,
-}: TestimonialProps) => {
-  return (
-    <Transition viewport={{ once: true }}>
-      <InfiniteScroll
-        direction={direction}
-        speed={speed}
-        pauseOnHover={pauseOnHover}
-        className="pb-4"
-      >
-        {testimonials.map((val) => (
-          <li
-            key={val._id}
-            className="md:p-6 p-4 bg-secondary md:w-[450px] w-[300px] rounded-2xl space-y-2 relative overflow-hidden z-0"
+const Row = ({ testimonials, direction, speed, pauseOnHover }: RowProps) => (
+  <Transition viewport={{ once: true }}>
+    <InfiniteScroll
+      direction={direction}
+      speed={speed}
+      pauseOnHover={pauseOnHover}
+    >
+      {testimonials.map((val) => (
+        <li
+          key={val._id}
+          className="group relative flex w-[320px] md:w-[460px] shrink-0 flex-col justify-between rounded-2xl border border-border bg-secondary/35 p-6 md:p-7 transition-colors duration-500 hover:border-primary/40"
+        >
+          {/* Open-quote mark, set in the display serif */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute right-5 top-2 font-display text-7xl leading-none text-primary/10 transition-colors duration-500 group-hover:text-primary/20"
           >
-            <div className="relative">
-              <span className="text-9xl absolute -top-9 -left-2 size-10 text-[#4f4f4f]">
-                &quot;
-              </span>
-              <p className="md:line-clamp-4 line-clamp-3 opacity-90 md:text-xl">
-                {val.review}
+            &rdquo;
+          </span>
+
+          <blockquote className="relative text-sm md:text-[0.95rem] leading-relaxed text-foreground/70">
+            {val.review}
+          </blockquote>
+
+          <figcaption className="flex items-center gap-3 pt-6">
+            <span className="grid size-9 shrink-0 place-items-center rounded-full border border-primary/35 bg-primary/10 font-mono text-[0.7rem] font-medium uppercase text-primary">
+              {initials(val.name)}
+            </span>
+            <div className="min-w-0">
+              <p className="truncate text-sm font-medium text-foreground/90">
+                {val.name}
+              </p>
+              <p className="truncate font-mono text-[0.62rem] uppercase tracking-[0.12em] text-foreground/40">
+                {val.position}
               </p>
             </div>
-            <div className="flex gap-3 pt-6">
-              <img
-                src={val.image.url}
-                width={50}
-                height={50}
-                alt={val.name}
-                className="object-scale-down size-10 bg-black rounded-full"
-              />
-              <div>
-                <h4 className="md:font-semibold font-medium">{val.name}</h4>
-                <h5 className="md:text-sm text-xs opacity-60">
-                  {val.position}
-                </h5>
-              </div>
-            </div>
-            <span className="absolute -bottom-6 -z-10 -right-0 ">
-              <svg
-                width="80"
-                height="176"
-                viewBox="0 0 80 176"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M80 0.311005L80 75.7528L66.8466 87.9639L79.9853 100.869L79.9853 176H57.5783L57.5783 123.751L22.9432 157.376L6.80805 142.143L50.6601 99.1772L0 99.1772L0 77.0325L49.6613 77.0325L6.90351 34.3051L22.7082 18.7178L56.9467 52.1552L56.9467 0H80"
-                  fill="#34363C"
-                />
-              </svg>
-            </span>
-          </li>
-        ))}
-      </InfiniteScroll>
-    </Transition>
-  );
-};
+          </figcaption>
+        </li>
+      ))}
+    </InfiniteScroll>
+  </Transition>
+);
+
+/* "Rohan Mehra" -> "RM" */
+const initials = (name: string) =>
+  name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0] ?? "")
+    .join("");

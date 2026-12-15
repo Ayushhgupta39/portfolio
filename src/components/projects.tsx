@@ -3,7 +3,12 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 
-import { SectionHeading, TextReveal } from "./ui/Typography";
+import {
+  Container,
+  SectionHeading,
+  SectionLabel,
+  TextReveal,
+} from "./ui/Typography";
 import { Project } from "../utils/interface";
 import ProjectDialog from "./ProjectDialog";
 import { ArrowUpRight } from "./ui/Icons";
@@ -34,67 +39,81 @@ function Projects({ projects }: ProjectsProps) {
     }
 
     return data.filter((project) =>
-      project.techStack.some((tech) => filterValues === tech.trim())
+      project.techStack.some((tech) => filterValues === tech.trim()),
     );
   };
 
   return (
-    <section className="md:p-8 p-4 mt-10 relative" id="projects">
-      <SectionHeading className="md:pl-12">
-        <SlideIn className="text-white/40">Selected</SlideIn>
-        <br />
-        <SlideIn>works</SlideIn>
-      </SectionHeading>
-      <Filters
-        projects={projects}
-        filterValue={filterValue}
-        setFilterValue={setFilterValue}
-      />
+    <section className="relative scroll-mt-24 py-20 md:py-28" id="projects">
+      <Container>
+        <SectionLabel index="02">Selected Works</SectionLabel>
+        <SectionHeading className="pb-6">
+          <SlideIn className="text-foreground/30">Things I&apos;ve</SlideIn>{" "}
+          <SlideIn>built</SlideIn>
+        </SectionHeading>
 
-      <motion.div className="grid md:grid-cols-3 grid-cols-2 md:gap-6 gap-3 relative">
-        {filteredProjects
-          .slice(0, showMore ? filteredProjects.length : numProjectToShow)
-          .map((project, index) => (
-            <Transition
-              transition={{ delay: 0.2 + index * 0.1 }}
-              viewport={{ once: true }}
-              key={project._id}
-              layoutId={project._id}
-              onClick={() => {
-                setSelectedProject(project);
-              }}
+        {/* Filters add noise on narrow screens where cards already stack */}
+        <div className="max-md:hidden">
+          <Filters
+            projects={projects}
+            filterValue={filterValue}
+            setFilterValue={setFilterValue}
+          />
+        </div>
+        <div className="pb-6 md:hidden" />
+
+        <motion.div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 relative">
+          {filteredProjects
+            .slice(0, showMore ? filteredProjects.length : numProjectToShow)
+            .map((project, index) => (
+              <Transition
+                transition={{ duration: 0.6, delay: 0.1 + index * 0.08 }}
+                viewport={{ once: true }}
+                key={project._id}
+                layoutId={project._id}
+              >
+                <Card
+                  project={project}
+                  onOpen={() => setSelectedProject(project)}
+                />
+              </Transition>
+            ))}
+          <AnimatePresence>
+            {selectedProject && (
+              <div className="rounded-lg cursor-pointer absolute inset-0 h-1/2 w-full md:w-1/2 m-auto z-50 flex justify-center items-center flex-wrap flex-col">
+                <ProjectDialog
+                  selectedProject={selectedProject}
+                  setSelectedProject={setSelectedProject}
+                />
+              </div>
+            )}
+          </AnimatePresence>
+        </motion.div>
+
+        <div className="grid place-items-center pt-10">
+          {filteredProjects.length > numProjectToShow && (
+            <button
+              className="rounded-full border border-border px-7 py-3 transition-colors duration-300 hover:border-primary/60 hover:bg-secondary/50"
+              onClick={() => setShowMore(!showMore)}
             >
-              <Card {...project} />
-            </Transition>
-          ))}
-        <AnimatePresence>
-          {selectedProject && (
-            <div className="rounded-lg cursor-pointer absolute inset-0 h-1/2 w-full md:w-1/2 m-auto z-50 flex justify-center items-center flex-wrap flex-col">
-              <ProjectDialog
-                selectedProject={selectedProject}
-                setSelectedProject={setSelectedProject}
-              />
-            </div>
+              <TextReveal>{showMore ? "Show less" : "Show more"}</TextReveal>
+            </button>
           )}
-        </AnimatePresence>
-      </motion.div>
-      <div className="grid place-items-center py-8">
-        {filteredProjects.length > numProjectToShow && (
-          <button
-            className="flex items-center justify-center gap-4 py-3 px-6 rounded-full border mt-6 group relative overflow-hidden"
-            onClick={() => setShowMore(!showMore)}
-          >
-            <TextReveal>{showMore ? "Show less" : "Show more"}</TextReveal>
-          </button>
-        )}
-      </div>
+        </div>
+      </Container>
     </section>
   );
 }
 
 export default Projects;
 
-const Card = ({ title, image, description }: Project) => {
+interface CardProps {
+  project: Project;
+  onOpen: () => void;
+}
+
+const Card = ({ project, onOpen }: CardProps) => {
+  const { title, image, description, techStack } = project;
   const [hover, setHover] = useState(false);
   const { setVariant } = useVariants();
 
@@ -108,49 +127,69 @@ const Card = ({ title, image, description }: Project) => {
   };
 
   return (
-    <motion.div
+    <motion.article
       layout
-      className="relative rounded-xl md:rounded-3xl overflow-hidden aspect-square bg-secondary/30 md:px-4"
       onMouseEnter={mouseEnter}
       onMouseLeave={mouseLeave}
+      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-secondary/25 transition-colors duration-500 hover:border-primary/40 focus-within:border-primary/40"
     >
-      <div className="absolute top-2 right-2 w-full h-full flex justify-end md:hidden">
-        <div className="bg-white size-8 rounded-full text-black grid place-items-center">
-          <ArrowUpRight />
+      {/* The whole card opens the dialog — the GitHub and live links live
+          inside it, so nothing here competes for the click. */}
+      <button
+        type="button"
+        onClick={onOpen}
+        aria-label={`Open details for ${title}`}
+        className="flex h-full cursor-pointer flex-col text-left outline-none"
+      >
+        {/* Thumbnail */}
+        <div className="relative aspect-[16/10] w-full overflow-hidden">
+          <motion.img
+            src={image.url}
+            width={700}
+            height={440}
+            alt={title}
+            animate={{ scale: hover ? 1.06 : 1 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="h-full w-full object-cover object-left-top"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent" />
         </div>
-      </div>
-      <div className="md:py-8 relative">
-        <motion.div
-          animate={{ y: hover ? -10 : 0 }}
-          className="flex justify-between items-center max-md:hidden"
-        >
-          <p className="text-sm md:text-xl font-semibold max-md:opacity-0">
-            {title}
-          </p>
-          <button className="flex gap-2 items-center justify-center max-md:px-4">
-            <TextReveal className="max-md:text-sm">Visit</TextReveal>
-            <span className="bg-black text-white/80 rounded-full p-1">
-              <ArrowUpRight />
+
+        {/* Body */}
+        <div className="flex flex-1 flex-col gap-3 p-5">
+          <div className="flex items-start justify-between gap-3">
+            <h4 className="font-display text-2xl md:text-[1.75rem] leading-tight tracking-tight transition-colors duration-400 group-hover:text-primary">
+              {title}
+            </h4>
+            <span className="mt-1 grid size-7 shrink-0 place-items-center rounded-full border border-border text-foreground/50 transition-colors duration-300 group-hover:border-primary/60 group-hover:text-primary">
+              <span className="block [&>svg]:size-4">
+                <ArrowUpRight />
+              </span>
             </span>
-          </button>
-        </motion.div>
-        <div className="overflow-hidden max-md:hidden">
-          <motion.p
-            initial={{ y: 0, opacity: 0 }}
-            animate={{ y: hover ? -10 : 0, opacity: hover ? 1 : 0 }}
-            className="absolute text-white/50"
-          >
-            {description.slice(0, 30)}...
-          </motion.p>
+          </div>
+
+          <p className="text-sm leading-relaxed text-foreground/55 line-clamp-3">
+            {description}
+          </p>
+
+          {/* Tech stack chips */}
+          <ul className="mt-auto flex flex-wrap gap-1.5 pt-2">
+            {techStack.slice(0, 4).map((tech) => (
+              <li
+                key={tech}
+                className="rounded-full border border-border px-2.5 py-1 font-mono text-[0.62rem] uppercase tracking-[0.1em] text-foreground/50"
+              >
+                {tech}
+              </li>
+            ))}
+            {techStack.length > 4 && (
+              <li className="rounded-full px-2 py-1 font-mono text-[0.62rem] text-foreground/35">
+                +{techStack.length - 4}
+              </li>
+            )}
+          </ul>
         </div>
-      </div>
-      <img
-        src={image.url}
-        width={500}
-        height={500}
-        alt={title}
-        className="object-cover h-full w-full object-center rounded-xl md:rounded-t-3xl"
-      />
-    </motion.div>
+      </button>
+    </motion.article>
   );
 };

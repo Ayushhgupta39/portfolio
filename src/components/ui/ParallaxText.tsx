@@ -42,7 +42,7 @@ export function ParallaxText({
   const skewVelocityFactor = useTransform(
     skewVelocity,
     [-1000, 1000],
-    [-30, 30]
+    [-30, 30],
   );
 
   const velocityFactor = useTransform(smoothVelocity, [0, 1000], [0, 3], {
@@ -70,7 +70,7 @@ export function ParallaxText({
       <motion.div
         className={cn(
           "w-max flex items-center justify-center gap-2 md:py-3 py-1",
-          className
+          className,
         )}
         style={{ x, skew: skewVelocityFactor }}
       >

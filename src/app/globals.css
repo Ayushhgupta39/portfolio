@@ -10,8 +10,8 @@
     --card: 0 0% 100%;
     --card-foreground: 240 10% 3.9%;
 
-    --primary: 82.77deg 97.16% 72.35%;
-    --primary-foreground: 0 0% 98%;
+    --primary: 24deg 95% 53%;
+    --primary-foreground: 24 90% 6%;
 
     --secondary: 240 4.8% 95.9%;
     --secondary-foreground: 225deg 6.67% 11.76%;
@@ -24,31 +24,42 @@
   }
 
   .dark {
-    --background: 240, 10%, 5%;
-    --foreground: 240deg 5.79% 76.27%;
+    /* Near-black with a warm cast, not a blue one */
+    --background: 24deg 12% 4%;
+    --foreground: 30deg 14% 82%;
 
-    --card: 240 10% 3.9%;
+    --card: 24 10% 7%;
     --card-foreground: 0 0% 98%;
 
-    --primary: 190.29deg 51.22% 59.8%;
-    --primary-foreground: 240 5.9% 10%;
+    /* Signal amber — the one accent, used sparingly */
+    --primary: 28deg 98% 58%;
+    --primary-foreground: 24 90% 6%;
 
-    --secondary: 225deg 6.67% 11.76%;
+    --secondary: 24deg 9% 10%;
     --secondary-foreground: 0 0% 98%;
 
-    --border: 37, 18%, 66%, 0.5;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
-    --opacity-color: 203, 203, 219;
+    --muted: 30deg 6% 46%;
+
+    --border: 32, 14%, 70%, 0.14;
+    --input: 24 8% 14%;
+    --ring: 28 98% 58%;
+    --opacity-color: 219, 210, 199;
   }
 }
 
 html {
   scroll-behavior: smooth;
 }
+
 @layer base {
   body {
     @apply bg-background text-foreground overflow-x-hidden;
+    font-feature-settings: "ss01", "cv01";
+  }
+
+  ::selection {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
   }
 
   *::-webkit-scrollbar-thumb {
@@ -60,8 +71,49 @@ html {
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Ambient glow behind sections — warm, not the old orange/blue clash */
 .blob {
-  background: conic-gradient(from 2.35rad, #c76000, rgba(7, 29, 228, 0.5));
+  background: radial-gradient(
+    circle at 50% 50%,
+    hsl(28deg 98% 52% / 0.5) 0%,
+    hsl(14deg 90% 44% / 0.22) 40%,
+    transparent 70%
+  );
+}
+
+/* Faint engineering grid — gives the page a drafting-paper ground */
+.grid-paper {
+  background-image: linear-gradient(
+      to right,
+      hsl(32deg 14% 70% / 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, hsl(32deg 14% 70% / 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Film grain, layered over everything for texture */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 .text-reveal {
@@ -78,4 +130,20 @@ html {
   background-position: right bottom;
   color: transparent;
   background-repeat: no-repeat;
+}
+
+/* Mono eyebrow label that prefixes each section */
+.eyebrow {
+  @apply font-mono text-[0.68rem] uppercase tracking-[0.22em] text-primary;
+}
+
+/* Hairline rule that fades out — used between sections */
+.hairline {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    hsl(var(--primary) / 0.45),
+    hsl(32deg 14% 70% / 0.14) 22%,
+    transparent 85%
+  );
 }

@@ -33,7 +33,7 @@ export const HoverImage = ({
   const left = useTransform(mouseXSpring, [0.5, -0.5], ["60%", "70%"]);
 
   const handleMouseMove = (
-    e: React.MouseEvent<HTMLAnchorElement, MouseEvent>
+    e: React.MouseEvent<HTMLAnchorElement, MouseEvent>,
   ) => {
     const rect = ref.current!.getBoundingClientRect();
 
@@ -57,18 +57,18 @@ export const HoverImage = ({
       onMouseMove={handleMouseMove}
       initial="initial"
       whileHover="whileHover"
-      className="group relative flex items-center justify-between border-b border-white/10 py-4 transition-colors duration-500 md:py-6 md:px-16 hover:bg-white/5"
+      className="group relative flex items-center justify-between border-b border-border px-5 py-6 transition-colors duration-500 hover:bg-secondary/40 md:px-10 md:py-8"
     >
-      <div>
+      <div className="max-w-2xl">
         <div className="flex items-center justify-between">
-          <h4 className="relative z-10 block text-2xl sm:text-4xl font-semibold md:font-bold md:text-neutral-500 transition-colors duration-500 group-hover:text-neutral-50 md:text-6xl tracking-tighter">
+          <h4 className="relative z-10 block font-display text-[clamp(1.75rem,3.5vw,3.25rem)] leading-[1.1] tracking-tight text-foreground/55 transition-colors duration-500 group-hover:text-primary">
             {heading}
           </h4>
           <span className="md:text-2xl text-foreground/50 md:hidden">
             {price}
           </span>
         </div>
-        <p className="relative z-10 mt-2 block md:text-base text-sm text-foreground/50 transition-colors duration-500 group-hover:text-neutral-50 pt-2">
+        <p className="relative z-10 mt-2 block pt-3 text-sm md:text-base leading-relaxed text-foreground/50 transition-colors duration-500 group-hover:text-foreground/80">
           {subheading}
         </p>
       </div>
@@ -86,7 +86,7 @@ export const HoverImage = ({
         }}
         transition={{ type: "spring" }}
         src={imgSrc}
-        className="absolute z-0 h-24 w-32 rounded-lg object-cover md:h-48 md:w-64 max-md:hidden"
+        className="absolute z-0 h-24 w-32 rounded-xl border border-border object-cover md:h-48 md:w-64 max-md:hidden"
         alt={`Image representing a link for ${heading}`}
       />
 
@@ -104,8 +104,8 @@ export const HoverImage = ({
         transition={{ type: "spring" }}
         className="z-10 md:p-4 grid justify-items-end gap-2 max-md:hidden"
       >
-        <span className="md:text-2xl text-neutral-50 pr-1">{price}</span>
-        <div className="border border-white/50 rounded-full py-2 px-4 text-white">
+        <span className="md:text-2xl text-foreground pr-1">{price}</span>
+        <div className="rounded-full border border-primary/50 bg-primary/10 py-2 px-4 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-primary">
           <TextReveal>Discuss the project</TextReveal>
         </div>
       </motion.div>

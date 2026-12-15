@@ -1,4 +1,5 @@
 import About from "@/components/about";
+import Achievements from "@/components/Achievements";
 import Contact from "@/components/Contact";
 import Header from "@/components/header";
 import Hero from "@/components/hero";
@@ -13,10 +14,10 @@ export default async function Home() {
 
   const {
     about,
-    testimonials,
     services,
     skills,
     projects,
+    achievements,
     social_handles,
     timeline,
     email,
@@ -27,10 +28,11 @@ export default async function Home() {
       <Header social={social_handles} />
       <Hero about={about} />
       <About about={about} timeline={timeline} />
-      <Skills skills={skills} />
       <Projects projects={projects} />
-      <Services services={services} />
       <Timeline timeline={timeline} />
+      <Skills skills={skills} />
+      <Achievements achievements={achievements} />
+      <Services services={services} />
       <Contact email={email} social_handle={social_handles} about={about} />
     </main>
   );

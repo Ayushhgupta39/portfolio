@@ -36,17 +36,22 @@ const Header = ({ social }: HeaderProps) => {
   };
 
   return (
-    <motion.header className="fixed top-0 md:mt-12 md:mr-12 right-0 z-20">
-      <Transition className="fixed md:top-8 top-6 md:left-8 left-6 z-30 ">
-        <Link href={"/"}>
-          <TextReveal className="font-semibold ">Home</TextReveal>
+    <motion.header className="fixed right-0 top-0 z-20 md:mr-[max(2.5rem,calc((100vw-1400px)/2+2.5rem))] md:mt-8">
+      <Transition className="fixed left-5 top-5 z-30 md:left-[max(2.5rem,calc((100vw-1400px)/2+2.5rem))] md:top-8">
+        <Link href={"/"} className="flex items-center gap-2 group">
+          <span className="grid size-7 place-items-center rounded-full bg-primary font-mono text-[0.7rem] font-bold text-primary-foreground">
+            A
+          </span>
+          <span className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-foreground/60 transition-colors duration-300 group-hover:text-foreground max-md:hidden">
+            Ayush Gupta
+          </span>
         </Link>
       </Transition>
       <motion.div
         initial={false}
         animate={isActive ? "open" : "closed"}
         variants={variants}
-        className="absolute top-0 right-0 md:-top-6 md:-right-6 w-dvw md:w-[480px] h-dvh md:h-[calc(100dvh_-_2.5rem)] bg-primary"
+        className="absolute top-0 right-0 md:-top-6 md:-right-6 w-dvw md:w-[460px] h-dvh md:h-[calc(100dvh_-_2.5rem)] bg-secondary border border-border grid-paper"
       >
         {isActive && (
           <nav className="flex justify-between flex-col w-full h-full px-10 pt-[100px] pb-[50px]">
@@ -71,7 +76,7 @@ const Header = ({ social }: HeaderProps) => {
                         whileHover="whileHover"
                         whileTap="whileHover"
                         exit="exit"
-                        className="text-5xl text-background flex items-center justify-between"
+                        className="font-display text-5xl md:text-6xl text-foreground/80 hover:text-primary transition-colors duration-300 flex items-center justify-between"
                       >
                         <motion.span
                           variants={{
@@ -95,14 +100,14 @@ const Header = ({ social }: HeaderProps) => {
                 );
               })}
             </div>
-            <motion.div className="flex flex-wrap">
+            <motion.div className="flex flex-wrap border-t border-border pt-5">
               {social.map((link, i) => {
                 const { platform, _id, url } = link;
                 return (
                   <MotionLink
                     href={url}
                     target="_blank"
-                    className=" w-1/2 mt-1 text-background"
+                    className="w-1/2 mt-1 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-foreground/50 hover:text-primary transition-colors duration-300"
                     variants={slideIn}
                     custom={i}
                     initial="initial"
@@ -138,14 +143,14 @@ function Button({
   toggleMenu: () => void;
 }) {
   return (
-    <div className="absolute md:top-0 top-4 right-4 md:right-0 w-[100px] h-10 rounded-full overflow-hidden cursor-pointer">
+    <div className="absolute right-4 top-4 h-10 w-[104px] cursor-pointer overflow-hidden rounded-full border border-border md:right-0 md:top-0">
       <motion.div
         className="relative w-full h-full"
         animate={{ top: isActive ? "-100%" : "0%" }}
         transition={{ duration: 0.5, type: "tween", ease: [0.76, 0, 0.24, 1] }}
       >
         <motion.div
-          className="bg-primary h-full w-full grid place-items-center text-black"
+          className="bg-primary h-full w-full grid place-items-center text-primary-foreground font-mono text-[0.7rem] uppercase tracking-[0.18em]"
           onClick={() => {
             toggleMenu();
           }}
@@ -153,7 +158,7 @@ function Button({
           <TextReveal>Menu</TextReveal>
         </motion.div>
         <motion.div
-          className="bg-black h-full w-full grid place-items-center"
+          className="bg-secondary h-full w-full grid place-items-center font-mono text-[0.7rem] uppercase tracking-[0.18em] text-foreground"
           onClick={() => {
             toggleMenu();
           }}
@@ -167,20 +172,24 @@ function Button({
 
 const navLinks = [
   {
-    title: "Home",
-    href: "/",
-  },
-  {
     title: "About",
     href: "#about",
   },
   {
-    title: "Services",
-    href: "#services",
+    title: "Work",
+    href: "#projects",
   },
   {
-    title: "Projects",
-    href: "#projects",
+    title: "Experience",
+    href: "#experience",
+  },
+  {
+    title: "Skills",
+    href: "#skills",
+  },
+  {
+    title: "Services",
+    href: "#services",
   },
   {
     title: "Contact",

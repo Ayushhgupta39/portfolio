@@ -12,12 +12,12 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         type={type}
         {...props}
         className={cn(
-          "focus:outline-none bg-transparent p-2 border border-border rounded-lg focus-visible:border-white w-full",
-          className
+          "w-full rounded-lg border border-border bg-transparent p-2 focus:outline-none focus-visible:border-white disabled:cursor-not-allowed disabled:opacity-50",
+          className,
         )}
       />
     );
-  }
+  },
 );
 
 Input.displayName = "Input";
@@ -31,12 +31,12 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
         ref={ref}
         {...props}
         className={cn(
-          "focus:outline-none bg-transparent p-2 border border-border rounded-lg focus-visible:border-white w-full",
-          className
+          "w-full rounded-lg border border-border bg-transparent p-2 focus:outline-none focus-visible:border-white disabled:cursor-not-allowed disabled:opacity-50",
+          className,
         )}
       />
     );
-  }
+  },
 );
 
 Textarea.displayName = "Textarea";

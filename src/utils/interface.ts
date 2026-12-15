@@ -8,6 +8,7 @@ export interface Portfolio {
   skills: Skill[];
   youtube: any[];
   projects: Project[];
+  achievements: Achievement[];
   social_handles: SocialHandle[];
   services: Service[];
   testimonials: Testimonial[];
@@ -54,6 +55,14 @@ export interface Project {
   techStack: string[];
   _id: string;
   enabled: boolean;
+}
+
+export interface Achievement {
+  title: string;
+  description: string;
+  sequence: number;
+  enabled: boolean;
+  _id: string;
 }
 
 export interface Image {

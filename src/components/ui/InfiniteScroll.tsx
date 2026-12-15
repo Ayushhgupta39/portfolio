@@ -49,12 +49,12 @@ export const InfiniteScroll = ({
       if (direction === "left") {
         containerRef.current.style.setProperty(
           "--animation-direction",
-          "forwards"
+          "forwards",
         );
       } else {
         containerRef.current.style.setProperty(
           "--animation-direction",
-          "reverse"
+          "reverse",
         );
       }
     }
@@ -81,7 +81,7 @@ export const InfiniteScroll = ({
           "flex items-center justify-center gap-4 flex-nowrap  shrink-0 w-max",
           start && "animate-scroll ",
           pauseOnHover && "hover:[animation-play-state:paused]",
-          className
+          className,
         )}
         ref={scrollerRef}
       >

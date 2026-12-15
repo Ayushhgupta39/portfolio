@@ -29,7 +29,10 @@ export const SlideIn = ({
       whileInView={inView}
       transition={trans}
       viewport={viewport ? viewport : { once: true }}
-      className={cn("inline-block overflow-hidden", className)}
+      className={cn(
+        "inline-block overflow-hidden pb-[0.18em] -mb-[0.18em] align-bottom",
+        className,
+      )}
       {...rest}
     />
   );
@@ -72,7 +75,7 @@ export const OpacityTextReveal = (props: HTMLAttributes<HTMLSpanElement>) => {
         },
       });
     },
-    { revertOnUpdate: true }
+    { revertOnUpdate: true },
   );
 
   return (
@@ -85,22 +88,22 @@ export const OpacityTextReveal = (props: HTMLAttributes<HTMLSpanElement>) => {
 };
 
 export const OpacityTransition = ({ children }: { children: string }) => {
+  /* Reveal word by word — splitting per character drops the spaces,
+     since an inline-block span can't render a bare " ". */
+  const words = children.split(" ");
+
   return (
-    <div className="overflow-hidden ">
-      {children.split("").map((char, i) => (
+    <div>
+      {words.map((word, i) => (
         <motion.span
           initial={{ opacity: 0.1 }}
           animate={{ opacity: 1 }}
-          layout
-          transition={{ delay: i * 0.03, ease: [0.215, 0.61, 0.355, 1] }}
-          exit={{
-            y: 0,
-            transition: { delay: i * 0.02, ease: [0.215, 0.61, 0.355, 1] },
-          }}
+          transition={{ delay: i * 0.06, ease: [0.215, 0.61, 0.355, 1] }}
           key={i}
           className="inline-block"
         >
-          {char}
+          {word}
+          {i < words.length - 1 ? "\u00A0" : ""}
         </motion.span>
       ))}
     </div>

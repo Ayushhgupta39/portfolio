@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, HTMLMotionProps } from "motion/react";
-import { useState } from "react";
+import React, { useState } from "react";
 
 import { cn } from "../../utils/cn";
 
@@ -14,13 +14,53 @@ export const SectionHeading = ({
   return (
     <motion.h3
       className={cn(
-        "text-4xl md:text-6xl font-semibold md:px-4 px-2 pb-10 mx-auto",
-        className
+        "font-display text-[clamp(2.5rem,5.5vw,4.5rem)] font-normal leading-[1.08] tracking-tight pb-10",
+        className,
       )}
       {...props}
     />
   );
 };
+
+interface ContainerProps {
+  children: React.ReactNode;
+  className?: string;
+}
+
+/* One shared measure for every section — without it, wide screens
+   strand the content against the left edge. */
+export const Container = ({ children, className }: ContainerProps) => (
+  <div className={cn("mx-auto w-full max-w-[1400px] px-5 md:px-10", className)}>
+    {children}
+  </div>
+);
+
+interface SectionLabelProps {
+  index: string;
+  children: string;
+  className?: string;
+}
+
+/* Mono eyebrow — "02 / Selected Works" — sets the engineering register */
+export const SectionLabel = ({
+  index,
+  children,
+  className,
+}: SectionLabelProps) => (
+  <motion.div
+    initial={{ opacity: 0, y: 8 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.5 }}
+    className={cn("flex items-center gap-3 pb-4", className)}
+  >
+    <span className="eyebrow">{index}</span>
+    <span className="h-px w-8 bg-primary/40" />
+    <span className="font-mono text-[0.68rem] uppercase tracking-[0.22em] text-foreground/45">
+      {children}
+    </span>
+  </motion.div>
+);
 
 interface TextRevealProps {
   children: string;
